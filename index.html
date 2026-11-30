@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaDrop - Emergency Drinking Water Tanker Supply</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AquaDrop</h1>
+      <p>Emergency Drinking Water Tanker Supply</p>
+    </div>
+    <div id="topActions">
+      <span id="userBadge" class="badge">Guest</span>
+      <button id="logoutBtn" type="button" class="btn small hidden" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <nav id="mainNav" class="hidden">
+    <button id="nav-home" type="button" onclick="showPage('home')">Home</button>
+    <button id="nav-select" type="button" onclick="showPage('select')">1. Select Tanker</button>
+    <button id="nav-pricing" type="button" onclick="showPage('pricing')">2. Pricing</button>
+    <button id="nav-booking" type="button" onclick="showPage('booking')">3. Urgent Booking</button>
+    <button id="nav-bookings" type="button" onclick="showPage('bookings')">4. My Bookings</button>
+  </nav>
+
+  <main>
+    <!-- LOGIN GATE (FIRST SCREEN) -->
+    <section id="login" class="page active">
+      <div class="card narrow">
+        <h2>Login to AquaDrop</h2>
+        <p class="muted">Sign in or continue as guest to access the home page and book an emergency water tanker.</p>
+        <form id="loginForm">
+          <label>
+            Mobile Number or Email
+            <input id="loginId" type="text" placeholder="e.g. 9876543210 or name@example.com" />
+          </label>
+          <label>
+            Password
+            <input id="loginPass" type="password" placeholder="Enter password" />
+          </label>
+          <div class="row">
+            <button type="submit" class="btn">Login &amp; Go to Home</button>
+            <button type="button" class="btn secondary" onclick="enterAsGuest()">Continue as Guest</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page">
+      <div class="card">
+        <h2>Fast Emergency Water Tanker Dispatch</h2>
+        <p>Reliable drinking RO water and household ground water delivered directly to homes, apartments, and commercial sumps.</p>
+        <div class="grid3">
+          <div class="info-box">
+            <strong>45–60 Min Dispatch</strong>
+            <p>Priority slots for urgent water shortages.</p>
+          </div>
+          <div class="info-box">
+            <strong>RO &amp; Ground Water</strong>
+            <p>Potable RO water or cleaning/gardening supply.</p>
+          </div>
+          <div class="info-box">
+            <strong>Clear Zone Rates</strong>
+            <p>Upfront base prices with 0–5 km, 5–12 km, and 12–20 km freight.</p>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="showPage('select')">Start Booking</button>
+          <button type="button" class="btn secondary" onclick="showPage('pricing')">View Pricing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. SELECT TANKER & QUALITY -->
+    <section id="select" class="page">
+      <div class="card">
+        <h2>1. Choose Tanker Capacity</h2>
+        <div class="grid3">
+          <label class="choice">
+            <input type="radio" name="capacity" value="4000" data-label="4,000 L Small Tanker" data-price="800" onchange="updateSummary()" />
+            <div>
+              <strong>4,000 Liters</strong>
+              <span>Small Tanker (Homes)</span>
+              <b>₹800</b>
+            </div>
+          </label>
+          <label class="choice">
+            <input type="radio" name="capacity" value="6000" data-label="6,000 L Standard Tanker" data-price="1100" checked onchange="updateSummary()" />
+            <div>
+              <strong>6,000 Liters</strong>
+              <span>Standard Tanker (Apartments)</span>
+              <b>₹1,100</b>
+            </div>
+          </label>
+          <label class="choice">
+            <input type="radio" name="capacity" value="10000" data-label="10,000 L Commercial Sump" data-price="1700" onchange="updateSummary()" />
+            <div>
+              <strong>10,000 Liters</strong>
+              <span>Commercial Sump</span>
+              <b>₹1,700</b>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Choose Water Quality</h2>
+        <div class="grid2">
+          <label class="choice">
+            <input type="radio" name="quality" value="ro" data-label="Potable RO Drinking Water" data-fee="200" checked onchange="updateSummary()" />
+            <div>
+              <strong>Potable RO Drinking Water</strong>
+              <span>Safe for drinking &amp; cooking</span>
+              <b>+₹200</b>
+            </div>
+          </label>
+          <label class="choice">
+            <input type="radio" name="quality" value="ground" data-label="Ground Water" data-fee="0" onchange="updateSummary()" />
+            <div>
+              <strong>Ground Water</strong>
+              <span>Household cleaning &amp; gardening</span>
+              <b>+₹0</b>
+            </div>
+          </label>
+        </div>
+        <div class="summary-strip" id="selectSummary"></div>
+        <div class="row">
+          <button type="button" class="btn secondary" onclick="showPage('home')">Back to Home</button>
+          <button type="button" class="btn" onclick="showPage('pricing')">Next: Pricing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRICING TABLE -->
+    <section id="pricing" class="page">
+      <div class="card">
+        <h2>Tanker Delivery &amp; Distance Freight Pricing</h2>
+        <p class="muted">Base prices below are for Ground Water. Add +₹200 for Potable RO Drinking Water.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tanker Capacity</th>
+              <th>Base Price</th>
+              <th>0–5 km</th>
+              <th>5–12 km</th>
+              <th>12–20 km</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>4,000 L (Small Tanker)</td>
+              <td>₹800</td>
+              <td>Free (₹800)</td>
+              <td>+₹200 (₹1,000)</td>
+              <td>+₹400 (₹1,200)</td>
+            </tr>
+            <tr>
+              <td>6,000 L (Standard Tanker)</td>
+              <td>₹1,100</td>
+              <td>Free (₹1,100)</td>
+              <td>+₹200 (₹1,300)</td>
+              <td>+₹400 (₹1,500)</td>
+            </tr>
+            <tr>
+              <td>10,000 L (Commercial Sump)</td>
+              <td>₹1,700</td>
+              <td>Free (₹1,700)</td>
+              <td>+₹200 (₹1,900)</td>
+              <td>+₹400 (₹2,100)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="row">
+          <button type="button" class="btn secondary" onclick="showPage('select')">Back to Selection</button>
+          <button type="button" class="btn" onclick="showPage('booking')">Proceed to Urgent Booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. URGENT BOOKING FORM -->
+    <section id="booking" class="page">
+      <div class="card">
+        <h2>Urgent Delivery Time-Slot Booking</h2>
+        <div class="summary-strip" id="bookingSummary"></div>
+
+        <form id="bookingForm">
+          <label>
+            Distance Zone
+            <select id="distanceZone" onchange="updateSummary()">
+              <option value="0-5 km" data-freight="0">0–5 km (Free)</option>
+              <option value="5-12 km" data-freight="200">5–12 km (+₹200)</option>
+              <option value="12-20 km" data-freight="400">12–20 km (+₹400)</option>
+            </select>
+          </label>
+
+          <label>
+            Urgent Delivery Time Slot
+            <select id="timeSlot" required>
+              <option value="Urgent (Within 45–60 mins)">Urgent (Within 45–60 mins)</option>
+              <option value="Morning Slot (7:00 AM – 10:00 AM)">Morning Slot (7:00 AM – 10:00 AM)</option>
+              <option value="Afternoon Slot (12:00 PM – 3:00 PM)">Afternoon Slot (12:00 PM – 3:00 PM)</option>
+              <option value="Evening Slot (5:00 PM – 8:00 PM)">Evening Slot (5:00 PM – 8:00 PM)</option>
+            </select>
+          </label>
+
+          <label>
+            Full Name
+            <input id="customerName" type="text" placeholder="Enter your full name" required />
+          </label>
+
+          <label>
+            Mobile Number
+            <input id="customerPhone" type="tel" placeholder="10-digit mobile number" required />
+          </label>
+
+          <label>
+            Delivery Address
+            <textarea id="deliveryAddress" rows="2" placeholder="House/Flat no., street, locality" required></textarea>
+          </label>
+
+          <label>
+            Emergency Landmark
+            <input id="emergencyLandmark" type="text" placeholder="e.g. Near City Hospital Gate 2" required />
+          </label>
+
+          <div class="row">
+            <button type="button" class="btn secondary" onclick="showPage('pricing')">Back to Pricing</button>
+            <button type="submit" class="btn">Confirm Emergency Booking</button>
+          </div>
+        </form>
+
+        <div id="confirmBox" class="alert hidden"></div>
+      </div>
+    </section>
+
+    <!-- 4. MY BOOKINGS -->
+    <section id="bookings" class="page">
+      <div class="card">
+        <div class="between">
+          <h2>My Bookings</h2>
+          <button type="button" class="btn small secondary" onclick="resetBookings()">Reset Sample Bookings</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tanker &amp; Water</th>
+                <th>Time Slot</th>
+                <th>Address &amp; Landmark</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" onclick="showPage('select')">+ Book Another Tanker</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
